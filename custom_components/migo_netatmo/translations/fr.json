@@ -1,0 +1,217 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MiGO - Your Heating Assistant",
+        "description": "Entrez vos identifiants de l'application **MiGo**.\n\n**Note :** Cette intégration ne fonctionne PAS avec MiGO Link.",
+        "data": {
+          "username": "Email",
+          "password": "Mot de passe",
+          "client_id": "Client ID (optionnel)",
+          "client_secret": "Client Secret (optionnel)",
+          "user_prefix": "Préfixe utilisateur (optionnel)"
+        },
+        "data_description": {
+          "client_id": "Laisser vide pour utiliser les identifiants par défaut de l'app MiGO",
+          "client_secret": "Laisser vide pour utiliser les identifiants par défaut de l'app MiGO",
+          "user_prefix": "Laisser vide pour utiliser le préfixe par défaut (sdbg)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ré-authentifier MiGO",
+        "description": "Veuillez saisir à nouveau vos identifiants de l'app MiGO",
+        "data": {
+          "username": "Email",
+          "password": "Mot de passe"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer MiGO",
+        "description": "Mettez à jour vos identifiants de l'app MiGO.\n\n**Note :** ne fonctionne PAS avec MiGO Link.",
+        "data": {
+          "username": "Email",
+          "password": "Mot de passe",
+          "client_id": "Client ID (optionnel)",
+          "client_secret": "Client Secret (optionnel)",
+          "user_prefix": "Préfixe utilisateur (optionnel)"
+        },
+        "data_description": {
+          "client_id": "Laisser vide pour utiliser les identifiants par défaut de l'app MiGO",
+          "client_secret": "Laisser vide pour utiliser les identifiants par défaut de l'app MiGO",
+          "user_prefix": "Laisser vide pour utiliser le préfixe par défaut (sdbg)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email ou mot de passe incorrect",
+      "no_homes": "Aucun domicile trouvé dans votre compte MiGO",
+      "unknown": "Une erreur inconnue s'est produite",
+      "cannot_connect": "Impossible de se connecter à l'API MiGO"
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré",
+      "reauth_successful": "Re-authentification réussie",
+      "reconfigure_successful": "Reconfiguration réussie",
+      "unique_id_mismatch": "Ce flux ne peut mettre à jour que le compte pour lequel il a été lancé"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options MiGO",
+        "description": "Configurez l'intervalle d'interrogation. Les identifiants se modifient via Reconfigurer sur l'intégration.",
+        "data": {
+          "update_interval": "Intervalle de mise à jour (secondes)"
+        },
+        "data_description": {
+          "update_interval": "Fréquence d'interrogation de l'API (60-3600 secondes)"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Échec de l'authentification auprès de l'API MiGO : {error}"
+    },
+    "cannot_connect": {
+      "message": "Impossible de se connecter à l'API MiGO : {error}"
+    },
+    "api_error": {
+      "message": "L'API MiGO a renvoyé une erreur : {error}"
+    },
+    "missing_home_id": {
+      "message": "Aucun foyer associé à {entity_type} {entity_id}"
+    },
+    "schedule_not_found": {
+      "message": "Le planning {schedule} est introuvable"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "boiler_status": {
+        "name": "État chaudière"
+      },
+      "boiler_error": {
+        "name": "Erreur chaudière"
+      },
+      "reachable": {
+        "name": "Appareil joignable"
+      },
+      "ebus_error": {
+        "name": "Erreur eBus"
+      },
+      "away_mode": {
+        "name": "Mode absent"
+      },
+      "dhw_schedule": {
+        "name": "ECS planifiée"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Thermostat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "normal": "Normal",
+              "away": "Absent",
+              "frost_guard": "Hors-gel",
+              "dhw_only": "Eau chaude seule",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "datetime": {
+      "away_until": {
+        "name": "Mode absent jusqu'à"
+      }
+    },
+    "number": {
+      "dhw_temperature": {
+        "name": "Température ECS"
+      },
+      "manual_setpoint_duration": {
+        "name": "Durée consignes manuelles"
+      },
+      "temperature_offset": {
+        "name": "Décalage température"
+      },
+      "hysteresis": {
+        "name": "Seuil d'hystérésis"
+      },
+      "heating_curve": {
+        "name": "Courbe de chauffe"
+      }
+    },
+    "select": {
+      "schedule": {
+        "name": "Programme actif"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Batterie"
+      },
+      "daily_boiler_runtime": {
+        "name": "Temps de fonctionnement chaudière"
+      },
+      "energy_elec_heating": {
+        "name": "Électricité pour le chauffage"
+      },
+      "energy_elec_hot_water": {
+        "name": "Électricité pour l'eau chaude"
+      },
+      "energy_gas_heating": {
+        "name": "Gaz pour le chauffage"
+      },
+      "energy_gas_hot_water": {
+        "name": "Gaz pour l'eau chaude"
+      },
+      "boiler_mode": {
+        "name": "Mode chaudière",
+        "state": {
+          "normal": "Normal",
+          "dhw_only": "Eau chaude seule",
+          "frost_guard": "Hors-gel"
+        }
+      },
+      "gateway_firmware": {
+        "name": "Firmware passerelle"
+      },
+      "outdoor_temperature": {
+        "name": "Température extérieure"
+      },
+      "rf_strength": {
+        "name": "Signal RF"
+      },
+      "room_humidity": {
+        "name": "Humidité {room_name}"
+      },
+      "room_temperature": {
+        "name": "Température {room_name}"
+      },
+      "thermostat_firmware": {
+        "name": "Firmware thermostat"
+      },
+      "wifi_strength": {
+        "name": "Signal WiFi"
+      }
+    },
+    "switch": {
+      "dhw_boost": {
+        "name": "Boost eau chaude sanitaire"
+      },
+      "anticipation": {
+        "name": "Anticipation chauffage"
+      },
+      "away_mode": {
+        "name": "Mode absent"
+      },
+      "dhw_always_on": {
+        "name": "Eau chaude sanitaire toujours activée"
+      }
+    }
+  }
+}
