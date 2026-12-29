@@ -1,0 +1,14 @@
+{
+  "domain": "migo_netatmo",
+  "name": "MiGo (Netatmo) Plus",
+  "codeowners": [
+    "@Talibek85"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Talibek85/ha-migo-netatmo-plus",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Talibek85/ha-migo-netatmo-plus/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}
